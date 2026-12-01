@@ -462,7 +462,7 @@ const GoalsView = (() => {
         ${a.role === 'mentor' ? (editing
           ? field('gfMentee', 'Mentee', `<div class="static-val" id="gfMentee">${esc(GoalUI.menteeName(g.menteeId))}</div>`, 'full')
           : field('gfMentee', 'Mentee', select('gfMentee', mentees.map(m => [m.id, m.name]), g.menteeId), 'full')) : ''}
-        ${field('gfTitle', 'Title', `<input id="gfTitle" class="input" maxlength="80" autocomplete="off" placeholder="e.g. Build a portfolio website" value="${esc(g.title)}">`, 'full')}
+        ${field('gfTitle', 'Title', `<input id="gfTitle" class="input" maxlength="80" autocomplete="off" placeholder="e.g. Complete the mini-project" value="${esc(g.title)}">`, 'full')}
         ${field('gfDesc', 'Description', `<textarea id="gfDesc" class="input textarea" maxlength="500" placeholder="What does success look like?">${esc(g.description)}</textarea>`, 'full')}
         ${field('gfCat', 'Category', select('gfCat', Object.keys(GOAL_CATEGORIES).map(c => [c, c]), g.category))}
         ${field('gfPri', 'Priority', select('gfPri', Object.keys(GOAL_PRIORITY).map(p => [p, p]), g.priority))}

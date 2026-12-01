@@ -364,7 +364,7 @@ const TasksView = (() => {
       body:`<form id="tvForm" class="form-grid" novalidate>
         ${field('tfMentee', editing ? 'Assigned mentee' : 'Mentee', select('tfMentee', mentees.map(m => [m.id, m.name]), t.menteeId), 'full')}
         ${field('tfMentor', 'Assigned mentor', `<div class="static-val" id="tfMentor">${esc(a.name)} (you)</div>`, 'full')}
-        ${field('tfTitle', 'Task title', `<input id="tfTitle" class="input" maxlength="80" autocomplete="off" placeholder="e.g. Draft the case study introduction" value="${esc(t.title)}">`, 'full')}
+        ${field('tfTitle', 'Task title', `<input id="tfTitle" class="input" maxlength="80" autocomplete="off" placeholder="e.g. Write the project report introduction" value="${esc(t.title)}">`, 'full')}
         ${field('tfDesc', 'Description', `<textarea id="tfDesc" class="input textarea" maxlength="500" placeholder="What should be done, and what does done look like?">${esc(t.description)}</textarea>`, 'full')}
         ${field('tfGoal', 'Linked goal (optional)', select('tfGoal', goalOptions(t.menteeId, t.goalId), t.goalId || ''), 'full')}
         ${field('tfCat', 'Category', select('tfCat', Object.keys(TASK_CATEGORIES).map(c => [c, c]), t.category))}

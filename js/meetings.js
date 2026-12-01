@@ -43,7 +43,7 @@ const MDate = {
 /* ---------- Persistence ---------- */
 const MeetingDB = {
   KEYS:{ meetings:'mentorly.meetings', seed:'mentorly.meetingsSeed' },
-  VERSION:'stage7-v1',
+  VERSION:'stage7-v2',
   _mem:[],   // fallback if stored data is missing or corrupt
   isDataKey(k){ return k === this.KEYS.meetings || k === this.KEYS.seed; },
   read(){
@@ -94,11 +94,11 @@ const MeetingDB = {
     /* A few more upcoming meetings so the calendar is not empty */
     [
       ['e2', 3, '10:30', 45, 'online', 'Review the revised slide deck.', 'Slide polish session'],
-      ['e3', 6, '14:00', 45, 'in-person', 'Bring the latest promotion case draft.', 'Promotion case walkthrough'],
+      ['e3', 6, '14:00', 45, 'in-person', 'Bring the latest study plan draft.', 'Study plan walkthrough'],
       ['e4', 11, '11:00', 60, 'online', 'Practise answers out loud.', 'Mock interview 3'],
-      ['e5', 2, '16:00', 45, 'online', '', 'Component API review'],
-      ['e6', 8, '13:00', 30, 'in-person', '', 'Update dry run'],
-      ['e1', 16, '15:00', 45, 'in-person', 'Review the portfolio redesign together.', 'Portfolio redesign review']
+      ['e5', 2, '16:00', 45, 'online', '', 'API design review'],
+      ['e6', 8, '13:00', 30, 'in-person', '', 'Report dry run'],
+      ['e1', 16, '15:00', 45, 'in-person', 'Review the mini-project report together.', 'Mini-project report review']
     ].forEach(([menteeId, off, time, dur, type, notes, title]) => {
       const ms = Mentorships.activeForMentee(menteeId);
       if (ms && !clashes(menteeId, ms.mentorId, GDate.offset(off), time, dur)) make(menteeId, ms.mentorId, title, off, time, dur, type, notes, 'scheduled');

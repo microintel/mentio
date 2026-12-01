@@ -27,7 +27,7 @@ const MeetingUI = (() => {
     </div>`;
   }
 
-  /* "Amara attended · Kiran absent" for tables */
+  /* "Shobha attended · Kiran absent" for tables */
   function attendanceCell(m){
     if (m.status !== 'completed' && m.status !== 'missed') return '<span class="muted">–</span>';
     const a = m.attendance || {};
@@ -354,7 +354,7 @@ const MeetingsView = (() => {
           ? field('mfMentee', 'Mentee', editing ? `<div class="static-val" id="mfMentee">${esc(MeetingUI.menteeName(m.menteeId))}</div>` : select('mfMentee', mentees.map(x => [x.id, x.name]), m.menteeId))
           : field('mfMentee', 'Mentee', `<div class="static-val" id="mfMentee">${esc(a.name)} (you)</div>`)}
         ${field('mfMentor', 'Mentor', `<div class="static-val" id="mfMentor">${mentorLabel}</div>`)}
-        ${field('mfTitle', 'Meeting title', `<input id="mfTitle" class="input" maxlength="80" autocomplete="off" placeholder="e.g. Portfolio review" value="${esc(m.title)}">`, 'full')}
+        ${field('mfTitle', 'Meeting title', `<input id="mfTitle" class="input" maxlength="80" autocomplete="off" placeholder="e.g. Project review" value="${esc(m.title)}">`, 'full')}
         ${editing
           ? field('mfWhen', 'Date and time', `<div class="static-val" id="mfWhen">${esc(GDate.fmt(m.date))} · ${esc(MDate.range(m))}</div>`, 'full')
           : `${field('mfDate', 'Date', `<input id="mfDate" class="input" type="date" min="${GDate.today()}" value="${esc(m.date)}">`)}

@@ -32,7 +32,7 @@ const fail = error => ({ ok:false, error });
 /* ---------- Persistence ---------- */
 const MentorshipDB = {
   KEYS:{ requests:'mentorly.mentorRequests', mentorships:'mentorly.mentorships', seed:'mentorly.mentorshipSeed' },
-  VERSION:'stage4-v1',
+  VERSION:'stage4-v2',
   _mem:{ requests:[], mentorships:[] },   // fallback if stored data is missing or corrupt
   isDataKey(k){ return k === this.KEYS.requests || k === this.KEYS.mentorships || k === this.KEYS.seed; },
   read(name){

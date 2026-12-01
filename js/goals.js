@@ -41,7 +41,7 @@ const GDate = {
 /* ---------- Persistence ---------- */
 const GoalDB = {
   KEYS:{ goals:'mentorly.goals', roadmaps:'mentorly.roadmaps', seed:'mentorly.goalsSeed' },
-  VERSION:'stage5-v1',
+  VERSION:'stage5-v2',
   _mem:{ goals:[], roadmaps:[] },
   isDataKey(k){ return k === this.KEYS.goals || k === this.KEYS.roadmaps || k === this.KEYS.seed; },
   read(name){
@@ -63,18 +63,18 @@ const GoalDB = {
     const stampAt = isoDate => `${isoDate}T09:00:00.000Z`;
     const CAT = { Career:'Career', Speaking:'Personal development', Skills:'Technical', Leadership:'Career', Communication:'Personal development', Craft:'Other', Sales:'Career' };
     const DESC = {
-      'Complete portfolio review':'Finish a full review of my portfolio with my mentor: pick the strongest case studies, tighten the writing and publish a new version.',
-      'Give a 10-minute team talk':'Prepare and deliver a clear 10-minute talk to the design team, then ask for feedback on structure and delivery.',
-      'Learn React fundamentals':'Work through components, props, state and effects, and build two small apps to practise.',
-      'Update résumé and LinkedIn':'Refresh my résumé and LinkedIn profile so they reflect recent projects and the role I am aiming for.',
-      'Intro to Figma':'Learn the basics of Figma: frames, auto layout, components and prototyping.',
-      'Finish the UX design certificate':'Complete the online UX design certificate course, one module a week.'
+      'Finish placement preparation plan':'Build and follow a full placement preparation plan with my mentor: pick target companies, finish aptitude practice and complete mock tests and interviews.',
+      'Present mini-project at symposium':'Prepare and deliver a clear 10-minute demo of my mini-project at the department symposium, then ask for feedback on structure and delivery.',
+      'Master DSA: arrays, trees and graphs':'Work through arrays, linked lists, trees and graphs, and solve regular practice problems to build confidence for coding rounds.',
+      'Update résumé and GitHub profile':'Refresh my résumé and GitHub profile so they reflect recent projects and the roles I am aiming for.',
+      'Intro to Git and GitHub':'Learn the basics of Git and GitHub: commits, branches, pull requests and collaborating on a shared repository.',
+      'Complete the NPTEL Python course':'Complete the online NPTEL Python programming course, one module a week.'
     };
     const goals = [], roadmaps = [];
     const mentorOf = menteeId => { const ms = Mentorships.activeForMentee(menteeId); return ms ? ms.mentorId : null; };
 
     MENTEES.forEach(mentee => {
-      const extra = mentee.id === 'e1' ? [{ title:'Finish the UX design certificate', category:'Academic', progress:30, status:'active', due:'__plus60' }] : [];
+      const extra = mentee.id === 'e1' ? [{ title:'Complete the NPTEL Python course', category:'Academic', progress:30, status:'active', due:'__plus60' }] : [];
       (mentee.goals || []).concat(extra).forEach((g, i) => {
         const done = g.status === 'completed';
         let deadline, start, completedAt = null;
@@ -111,31 +111,31 @@ const GoalDB = {
         }))
       });
     };
-    road('e1', 'Complete portfolio review', 'Product design portfolio', 'Design', 'From a rough draft to a portfolio that is ready to share with hiring managers.', true, [
-      ['Choose three strongest case studies', 'Pick the projects that show the widest range of skills.', -30, 1],
-      ['Rewrite case study introductions', 'Lead with the problem, the role and the outcome.', -10, 1],
-      ['Collect mentor and peer feedback', 'Share drafts with two peers and review notes with Amara.', 5, 0],
-      ['Redesign the portfolio homepage', 'Simplify the layout and put the best work first.', 12, 0],
-      ['Publish and share the portfolio', 'Go live and share it with the team.', 19, 0]]);
-    road('e1', 'Learn React fundamentals', 'React fundamentals', 'Technical skills', 'A step-by-step route from components to a small finished app.', false, [
-      ['Components and props', 'Build and compose simple components.', -21, 1],
-      ['Build a counter app', 'Practise state with a tiny project.', -7, 1],
-      ['State and effects', 'Understand when effects run and how to clean up.', 10, 0],
-      ['Ship a small to-do app', 'Put everything together and deploy it.', 25, 0]]);
-    road('e2', 'Deliver a 15-minute campaign review', 'Confident presenter', 'Communication', 'Build a presentation habit: structure, slides and delivery.', true, [
+    road('e1', 'Finish placement preparation plan', 'Placement readiness roadmap', 'Career skills', 'From a rough plan to being fully ready for campus placement drives.', true, [
+      ['Shortlist target companies', 'Pick the companies and roles that match your strengths.', -30, 1],
+      ['Complete aptitude practice sets', 'Finish quantitative and logical reasoning sets.', -10, 1],
+      ['Get feedback on the résumé', 'Share drafts with two peers and review notes with Shobha.', 5, 0],
+      ['Take three full-length mock tests', 'Simulate the real placement test environment.', 12, 0],
+      ['Complete mock HR and technical interviews', 'Practise with your mentor and a peer.', 19, 0]]);
+    road('e1', 'Master DSA: arrays, trees and graphs', 'DSA fundamentals', 'Technical skills', 'A step-by-step route from arrays to graphs with regular practice.', false, [
+      ['Arrays and strings', 'Solve core problems on arrays and strings.', -21, 1],
+      ['Linked lists and stacks', 'Implement and use them in small problems.', -7, 1],
+      ['Trees and recursion', 'Understand traversals and recursion patterns.', 10, 0],
+      ['Graphs and shortest paths', 'Implement BFS, DFS and Dijkstra.', 25, 0]]);
+    road('e2', 'Deliver a 15-minute technical seminar', 'Confident presenter', 'Communication', 'Build a presentation habit: structure, slides and delivery.', true, [
       ['Outline the talk', 'Agree on three key messages.', -14, 1],
       ['Practice run with slides', 'Record a run-through and review pacing.', 4, 0],
-      ['Present to the team', 'Deliver the review and collect feedback.', 17, 0]]);
-    road('e3', 'Write a promotion case', 'Path to senior engineer', 'Leadership', 'Evidence, feedback and a clear story for the next promotion cycle.', true, [
-      ['List impact examples', 'Collect the strongest examples from the past year.', -20, 1],
-      ['Gather peer feedback', 'Ask four colleagues for written feedback.', -5, 1],
-      ['Draft the promotion case', 'Write the first full draft.', 5, 0],
-      ['Review with manager', 'Walk through the case and agree next steps.', 11, 0]]);
-    road('e5', 'Ship v1 of the component library', 'Design system build-out', 'Design', 'Take the component library from audit to a documented v1.', true, [
-      ['Audit existing components', 'List duplicates and gaps.', -25, 1],
-      ['Define design tokens', 'Settle colour, spacing and type tokens.', -12, 1],
-      ['Build core components', 'Buttons, inputs, selects and cards.', 8, 0],
-      ['Write usage documentation', 'Document each component with examples.', 16, 0]]);
+      ['Present to the class', 'Deliver the seminar and collect feedback.', 17, 0]]);
+    road('e3', 'Prepare GATE study plan', 'GATE preparation roadmap', 'Career skills', 'Syllabus coverage, mock tests and a clear revision schedule.', true, [
+      ['List target subjects', 'Collect the syllabus and subject weightage.', -20, 1],
+      ['Gather previous-year papers', 'Collect papers for the last ten years.', -5, 1],
+      ['Complete the first syllabus pass', 'Finish one full pass of the core subjects.', 5, 0],
+      ['Take a full-length mock test', 'Review mistakes and plan revision.', 11, 0]]);
+    road('e5', 'Ship v1 of the college event web app', 'Web app build-out', 'Technical skills', 'Take the event web app from requirements to a deployed v1.', true, [
+      ['Gather requirements', 'List the features and the users.', -25, 1],
+      ['Design the database', 'Define tables and relationships.', -12, 1],
+      ['Build the core pages', 'Login, event list and registration.', 8, 0],
+      ['Write usage documentation', 'Document the setup and the API.', 16, 0]]);
 
     this._mem = { goals, roadmaps };
     Store.set(this.KEYS.goals, goals);

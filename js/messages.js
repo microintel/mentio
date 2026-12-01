@@ -9,7 +9,7 @@ const MESSAGE_MAX = 1000;
 /* ---------- Persistence ---------- */
 const MessageDB = {
   KEYS:{ messages:'mentorly.messages', seed:'mentorly.messagesSeed' },
-  VERSION:'stage8-v1',
+  VERSION:'stage8-v2',
   _mem:[],   // fallback if stored data is missing or corrupt
   isDataKey(k){ return k === this.KEYS.messages || k === this.KEYS.seed; },
   read(){

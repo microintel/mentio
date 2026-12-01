@@ -14,7 +14,7 @@ const FEEDBACK_COMMENT_MAX = 600;
 /* ---------- Persistence ---------- */
 const FeedbackDB = {
   KEYS:{ feedback:'mentorly.feedback', seed:'mentorly.feedbackSeed' },
-  VERSION:'stage8-v1',
+  VERSION:'stage8-v2',
   _mem:[],   // fallback if stored data is missing or corrupt
   isDataKey(k){ return k === this.KEYS.feedback || k === this.KEYS.seed; },
   read(){
@@ -44,7 +44,7 @@ const FeedbackDB = {
       'Good session. A little more preparation beforehand would help us go deeper.'
     ];
     const general = [
-      ['e1', 'mentee', 5, 'Amara is generous with her time and always gives honest, actionable feedback. I’ve learned a lot in a short time.', 9],
+      ['e1', 'mentee', 5, 'Shobha is generous with her time and always gives honest, actionable feedback. I’ve learned a lot in a short time.', 9],
       ['e1', 'mentor', 4, 'Kiran takes feedback on board quickly and follows through on every task. I’d like to see more confidence when presenting.', 7]
     ];
     const at = (iso, plusHours) => new Date(new Date(iso).getTime() + plusHours * 36e5).toISOString();

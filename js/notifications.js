@@ -21,7 +21,7 @@ const NOTIFICATION_LIMIT = 150;   // per recipient; the oldest read ones are dro
 /* ---------- Persistence ---------- */
 const NotificationDB = {
   KEYS:{ notifications:'mentorly.notifications', seed:'mentorly.notificationsSeed' },
-  VERSION:'stage8-v1',
+  VERSION:'stage8-v2',
   _mem:[],   // fallback if stored data is missing or corrupt
   isDataKey(k){ return k === this.KEYS.notifications || k === this.KEYS.seed; },
   read(){

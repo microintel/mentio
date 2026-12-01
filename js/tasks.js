@@ -23,7 +23,7 @@ const TASK_CATEGORIES = {
 /* ---------- Persistence ---------- */
 const TaskDB = {
   KEYS:{ tasks:'mentorly.tasks', seed:'mentorly.tasksSeed', view:'mentorly.taskView' },
-  VERSION:'stage6-v1',
+  VERSION:'stage6-v2',
   _mem:[],   // fallback if stored data is missing or corrupt
   isDataKey(k){ return k === this.KEYS.tasks || k === this.KEYS.seed; },
   read(){
@@ -69,17 +69,17 @@ const TaskDB = {
     });
     /* [menteeId, title, goal label, due offset, priority, status, completed N days ago] */
     [
-      ['e1', 'Pick three case studies',       'Portfolio review',    -8, 'High',   'completed', 2],
-      ['e1', 'Set up React project tooling',  'React fundamentals',  -5, 'Medium', 'completed', 1],
-      ['e1', 'Write talk opening',            'Team talk',           -3, 'Medium', 'completed', 0],
-      ['e1', 'Outline talk key messages',     'Team talk',           -6, 'High',   'completed', 4],
-      ['e1', 'Update case study images',      'Portfolio review',    -2, 'Medium', 'pending'],
-      ['e1', 'Read mentor feedback notes',    'Portfolio review',     3, 'Low',    'in-progress'],
-      ['e2', 'Pick campaign metrics',         'Campaign review',     -9, 'High',   'completed', 3],
-      ['e3', 'Ask peers for feedback',        'Promotion case',      -7, 'Medium', 'completed', 5],
-      ['e4', 'Collect interview questions',   'Promotion interview', -10,'Low',    'completed', 6],
-      ['e5', 'Define token scale',            'Design tokens',       -6, 'Medium', 'completed', 2],
-      ['e6', 'List key stakeholders',         'Stakeholder updates', -12,'Low',    'completed', 8]
+      ['e1', 'Shortlist three target companies', 'Placement preparation', -8, 'High',   'completed', 2],
+      ['e1', 'Set up Java and IDE tooling', 'Master DSA', -5, 'Medium', 'completed', 1],
+      ['e1', 'Write demo opening script', 'Mini-project', -3, 'Medium', 'completed', 0],
+      ['e1', 'Outline demo key messages', 'Mini-project', -6, 'High',   'completed', 4],
+      ['e1', 'Update résumé project section', 'Placement preparation', -2, 'Medium', 'pending'],
+      ['e1', 'Read mentor feedback notes', 'Placement preparation', 3, 'Low',    'in-progress'],
+      ['e2', 'Choose seminar topic', 'technical seminar', -9, 'High',   'completed', 3],
+      ['e3', 'Ask seniors for GATE tips', 'GATE study plan', -7, 'Medium', 'completed', 5],
+      ['e4', 'Collect interview questions', 'internship interviews', -10,'Low',    'completed', 6],
+      ['e5', 'Draft README structure', 'project documentation', -6, 'Medium', 'completed', 2],
+      ['e6', 'List report sections', 'mini-project report', -12,'Low',    'completed', 8]
     ].forEach(([menteeId, title, goal, due, priority, status, doneAgo]) => {
       const ms = Mentorships.activeForMentee(menteeId);
       if (ms) add(menteeId, ms.mentorId, title, goal, due, priority, status, doneAgo);
