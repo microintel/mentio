@@ -1,0 +1,82 @@
+/* ============ Stage 7 – Meeting management ============ */
+
+/* Status colours shared by calendar dots, cards and the detail page */
+.mt-dot{width:8px;height:8px;border-radius:50%;background:var(--gray-400);flex:none;display:inline-block}
+.mt-dot.st-scheduled{background:var(--indigo-500)}
+.mt-dot.st-completed{background:var(--green-600)}
+.mt-dot.st-cancelled{background:var(--gray-400)}
+.mt-dot.st-missed{background:var(--red-600)}
+
+/* ---------- Calendar ---------- */
+.mt-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--sp-4);align-items:start}
+.mt-cal-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin-bottom:var(--sp-4)}
+.mt-cal-head .row{gap:var(--sp-2)}
+.mt-weekdays,.mt-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mt-weekdays span{padding:6px 0;text-align:center;font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted)}
+.mt-day{position:relative;min-height:78px;padding:6px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;
+  border:1px solid var(--border);border-radius:var(--r-md);background:var(--white);text-align:left;color:var(--text);transition:border-color var(--ease),background var(--ease),box-shadow var(--ease)}
+.mt-day:hover{border-color:var(--indigo-500);background:var(--gray-25)}
+.mt-day.other{background:var(--gray-25);color:var(--gray-400)}
+.mt-num{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:var(--fs-sm);font-weight:600}
+.mt-day.today .mt-num{background:var(--accent);color:#fff}
+.mt-day.today{border-color:var(--indigo-100)}
+.mt-day[aria-pressed="true"]{border-color:var(--indigo-500);background:var(--accent-soft);box-shadow:0 0 0 2px var(--indigo-100)}
+.mt-day.other[aria-pressed="true"]{color:var(--gray-600)}
+.mt-dots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.mt-more{font-size:11px;font-weight:600;color:var(--gray-600)}
+.mt-label{font-size:11px;font-weight:600;color:var(--gray-600);line-height:1.1}
+.mt-hint{margin-top:var(--sp-3)}
+.mt-legend{list-style:none;display:flex;flex-wrap:wrap;gap:var(--sp-4);margin:var(--sp-3) 0 0;padding:0;font-size:var(--fs-sm);color:var(--gray-600)}
+.mt-legend li{display:inline-flex;align-items:center;gap:6px}
+
+/* Selected-day panel */
+.mt-panel .card-header{align-items:flex-start}
+.mt-panel .empty{padding:var(--sp-8) var(--sp-4)}
+
+/* ---------- Meeting cards ---------- */
+.mt-session{align-items:flex-start}
+.mt-session .grow{min-width:0}
+.mt-session .grow strong{overflow-wrap:anywhere}
+.mt-session.st-cancelled .grow>strong{color:var(--gray-500);text-decoration:line-through;text-decoration-color:var(--gray-300)}
+.mt-session.st-missed{border-color:#fecaca}
+.mt-side{align-items:flex-end}
+.mt-type{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:600;color:var(--gray-600);white-space:nowrap}
+.mt-type svg,.mt-type i{width:14px;height:14px}
+.mt-group-date{margin-left:var(--sp-2);font-weight:500}
+
+/* ---------- History table ---------- */
+.mt-table{min-width:960px}
+.mt-when strong{white-space:nowrap}
+.mt-person{display:block;line-height:1.3}
+.mt-person small{margin-left:6px;font-size:var(--fs-xs);color:var(--text-muted)}
+.mt-att{display:flex;flex-direction:column;gap:4px}
+.mt-att>span{display:flex;align-items:center;gap:6px;font-size:var(--fs-sm)}
+
+/* ---------- Detail page ---------- */
+.mt-hero{border-left:4px solid var(--indigo-500)}
+.mt-hero.st-completed{border-left-color:var(--green-600)}
+.mt-hero.st-cancelled{border-left-color:var(--gray-300)}
+.mt-hero.st-missed{border-left-color:var(--red-600)}
+.mt-attend{display:flex;flex-direction:column;gap:var(--sp-3)}
+.mt-attend-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-md);background:var(--surface)}
+.mt-attend-row>div{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.mt-notes{white-space:pre-wrap;overflow-wrap:anywhere}
+.mt-history{margin:var(--sp-3) 0 0;padding-left:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .mt-layout{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .mt-day{min-height:62px;padding:4px 5px}
+  .mt-label{display:none}
+}
+@media (max-width:520px){
+  .mt-day{min-height:50px;align-items:center}
+  .mt-num{width:24px;height:24px;font-size:12px}
+  .mt-weekdays span{font-size:11px;letter-spacing:0}
+  .mt-grid,.mt-weekdays{gap:2px}
+  .mt-cal-head h2{font-size:var(--fs-md)}
+  .mt-session{flex-wrap:wrap}
+  .mt-side{flex-direction:row;flex-wrap:wrap;align-items:center;margin-left:64px}
+}

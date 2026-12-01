@@ -1,0 +1,81 @@
+@media (max-width:1280px){ .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1024px){
+  .only-mobile{display:grid}
+  .sidebar{position:fixed;left:0;top:0;z-index:90;width:280px;transform:translateX(-100%);transition:transform 220ms ease}
+  body.nav-open .sidebar{transform:none}
+  .scrim{position:fixed;inset:0;z-index:80;background:rgba(17,24,39,.4);opacity:0;visibility:hidden;transition:opacity 200ms ease}
+  body.nav-open .scrim{opacity:1;visibility:visible}
+  body.nav-open{overflow:hidden}
+  #collapseBtn{display:none}
+  .topbar{padding:0 var(--sp-4)} .content{padding:var(--sp-6) var(--sp-4)}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:768px){
+  .login{grid-template-columns:1fr} .login-aside{display:none}
+  .user-meta,.user-btn>.lucide{display:none}
+  .search{max-width:none} .grid-2,.grid-3{grid-template-columns:1fr}
+  h1{font-size:22px}
+}
+@media (max-width:520px){
+  .grid-4{grid-template-columns:1fr}
+  .demo-grid{grid-template-columns:1fr}
+  .toasts{right:16px;bottom:16px}
+  .modal-foot{flex-direction:column-reverse} .modal-foot .btn{width:100%}
+  .page-head .btn{width:100%}
+}
+
+/* Dashboards */
+@media (max-width:1280px){ .shortcut-list{grid-template-columns:1fr} }
+@media (max-width:768px){ .welcome{padding:var(--sp-5)} .welcome-progress{flex-basis:100%} .shortcut-list{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){
+  .welcome-cta .btn{flex:1}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .shortcut-list{grid-template-columns:1fr}
+  .session{flex-wrap:wrap} .session-side{flex-direction:row;align-items:center;margin-left:64px}
+  .chart-box.tall{height:280px}
+}
+
+/* Mentor directory & profile */
+@media (max-width:1024px){
+  .dir-layout{grid-template-columns:1fr}
+  .dir-filters{display:none;position:static;max-height:none}
+  .dir-filters.open{display:flex}
+  .dir-filter-toggle{display:inline-flex}
+  .profile-layout{grid-template-columns:1fr}
+}
+@media (max-width:768px){ .dir-sort{flex:1 1 200px} .mentor-hero{padding:var(--sp-5)} }
+@media (max-width:520px){
+  .dir-toolbar>*{flex:1 1 100%}
+  .dir-filter-toggle{justify-content:center}
+  .mentor-grid{grid-template-columns:1fr}
+  .mentor-hero{flex-direction:column;align-items:flex-start}
+  .mentor-hero-actions,.mentor-hero-actions .btn{width:100%}
+}
+
+/* Mentorship system */
+@media (max-width:768px){
+  .rel-head{display:none}
+  .rel-row{grid-template-columns:1fr 1fr}
+  .rel-status,.rel-actions{grid-column:1/-1}
+  .rel-actions{justify-content:flex-start}
+  .req-row{flex-wrap:wrap}
+  .req-actions{width:100%;justify-content:flex-start}
+  .am-filters .input{flex:1 1 140px}
+}
+@media (max-width:520px){
+  .rel-row{grid-template-columns:1fr}
+  .am-filters{width:100%} .am-filters .input{width:100%}
+  .tab{padding:10px var(--sp-3)}
+  .req-actions .btn{flex:1 1 auto}
+  .page-head .row{width:100%} .page-head .row .btn{flex:1}
+}
+
+/* Goals & skill roadmaps */
+@media (max-width:768px){ .form-grid{grid-template-columns:1fr} .gv-filters select.input{flex:1 1 140px} }
+@media (max-width:520px){
+  .goal-grid{grid-template-columns:1fr}
+  .gv-filters>*{flex:1 1 100%}
+  .gv-filters select.input{width:100%}
+  .goal-actions .btn{flex:1 1 auto}
+  .mtl-top{flex-direction:column;gap:var(--sp-1)}
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("mentorly.theme");if(t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<title>Mentio – Mentor–Mentee Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tasks.css">
+<link rel="stylesheet" href="css/meetings.css">
+<link rel="stylesheet" href="css/communication.css">
+<link rel="stylesheet" href="css/reports.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/theme.css">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<main id="loginView" class="login">
+  <section class="login-panel">
+    <div class="brand"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span><span class="brand-name">Mentio</span></div>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to manage mentorships, goals and meetings.</p>
+
+    <form id="loginForm" class="stack" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <div class="input-wrap"><i data-lucide="mail"></i><input id="email" type="email" class="input" placeholder="you@company.com" autocomplete="email"></div>
+        <p class="field-error" id="emailError" hidden>Enter a valid email address.</p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap"><i data-lucide="lock"></i>
+          <input id="password" type="password" class="input" placeholder="Enter your password" autocomplete="current-password">
+          <button type="button" class="input-action" id="togglePassword" aria-label="Show password"><i data-lucide="eye"></i></button>
+        </div>
+        <p class="field-error" id="passwordError" hidden>Enter your password.</p>
+      </div>
+      <div class="form-row">
+        <label class="check" for="remember"><input type="checkbox" id="remember"><span>Remember me</span></label>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden><i data-lucide="alert-circle"></i><span id="formErrorText"></span></p>
+      <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmit">Log in</button>
+    </form>
+
+    <div class="divider"><span>or try a demo account</span></div>
+    <div class="demo-grid">
+      <button class="btn btn-secondary" data-demo="admin"><i data-lucide="shield-check"></i>Admin</button>
+      <button class="btn btn-secondary" data-demo="mentor"><i data-lucide="user-round-check"></i>Mentor</button>
+      <button class="btn btn-secondary" data-demo="mentee"><i data-lucide="user-round"></i>Mentee</button>
+    </div>
+    <p class="muted small login-hint">Demo accounts: <strong>admin@</strong>, <strong>mentor@</strong> or <strong>mentee@</strong>mentorly.demo &middot; password <strong>demo1234</strong></p>
+  </section>
+  <aside class="login-aside" aria-hidden="true">
+    <div class="aside-card">
+      <div class="aside-row"><span class="avatar avatar-sm">AR</span><div><strong>Weekly check-in</strong><span class="muted small">Today, 3:00 PM</span></div><span class="badge badge-indigo">Mentor</span></div>
+      <div class="aside-row"><span class="avatar avatar-sm">KG</span><div><strong>Portfolio review goal</strong><span class="muted small">3 of 5 tasks done</span></div><span class="badge badge-green">On track</span></div>
+      <div class="progress"><span style="width:60%"></span></div>
+    </div>
+    <p class="aside-quote">Structured mentorship, without the spreadsheets.</p>
+  </aside>
+</main>
+
+<!-- APP -->
+<div id="appView" class="app" hidden>
+    <a class="skip-link" href="#content" id="skipLink">Skip to main content</a>
+  <div class="scrim" id="scrim"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-head">
+      <div class="brand"><span class="brand-mark"><i data-lucide="graduation-cap"></i></span><span class="brand-name">Mentio</span></div>
+      <button class="icon-btn only-mobile" id="sidebarClose" aria-label="Close menu"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot">
+      <button class="nav-item" id="collapseBtn" title="Collapse sidebar"><i data-lucide="panel-left-close"></i><span>Collapse</span></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <div class="search" role="search"><i data-lucide="search"></i><input id="gsInput" class="input" type="search" placeholder="Search mentors, mentees, goals…" aria-label="Search mentors, mentees and goals" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gsResults" aria-autocomplete="list"><div class="gs-results" id="gsResults" role="listbox" aria-label="Search results" hidden></div></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><i data-lucide="moon"></i></button>
+        <div class="dropdown" id="bellDrop">
+          <button class="icon-btn" id="bellBtn" data-dropdown-toggle aria-haspopup="true" aria-expanded="false" aria-label="Notifications"><i data-lucide="bell"></i><span class="bell-count" id="bellCount" hidden>0</span></button>
+          <div class="dropdown-menu align-right notif-menu" id="notifMenu" role="region" aria-label="Notifications"></div>
+        </div>
+        <div class="dropdown">
+          <button class="user-btn" data-dropdown-toggle aria-haspopup="true">
+            <span class="avatar avatar-sm" id="userInitials">AD</span>
+            <span class="user-meta"><strong id="userName">Admin</strong><span class="muted small" id="userRole">Administrator</span></span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="dropdown-menu align-right" role="menu">
+            <button class="dropdown-item" data-go="settings"><i data-lucide="user"></i>Profile</button>
+            <button class="dropdown-item" data-go="settings"><i data-lucide="settings"></i>Settings</button>
+            <div class="dropdown-sep"></div>
+            <div class="dropdown-label">Switch role (demo)</div>
+            <button class="dropdown-item" data-switch-role="admin"><i data-lucide="shield-check"></i>Admin<i data-lucide="check" class="role-check"></i></button>
+            <button class="dropdown-item" data-switch-role="mentor"><i data-lucide="user-round-check"></i>Mentor<i data-lucide="check" class="role-check"></i></button>
+            <button class="dropdown-item" data-switch-role="mentee"><i data-lucide="user-round"></i>Mentee<i data-lucide="check" class="role-check"></i></button>
+            <div class="dropdown-sep"></div>
+            <button class="dropdown-item danger" id="logoutBtn"><i data-lucide="log-out"></i>Log out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="content" id="content" tabindex="-1"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/mentorship.js"></script>
+<script src="js/goals.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/meetings.js"></script>
+<script src="js/messages.js"></script>
+<script src="js/feedback.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/mentors.js"></script>
+<script src="js/requests.js"></script>
+<script src="js/my-mentor.js"></script>
+<script src="js/goals-view.js"></script>
+<script src="js/tasks-view.js"></script>
+<script src="js/meetings-view.js"></script>
+<script src="js/notifications-view.js"></script>
+<script src="js/messages-view.js"></script>
+<script src="js/feedback-view.js"></script>
+<script src="js/reports-view.js"></script>
+<script src="js/settings-view.js"></script>
+<script src="js/admin-people.js"></script>
+<script src="js/my-mentees.js"></script>
+<script src="js/admin-mentorships.js"></script>
+<script src="js/global-search.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
